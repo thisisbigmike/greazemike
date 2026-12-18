@@ -108,27 +108,28 @@
         <div class="absolute top-0 right-10 h-full w-px bg-gold-300/20 hidden lg:block"></div>
 
         <div class="text-center px-4 max-w-4xl mx-auto relative z-10" data-aos="fade-up" data-aos-duration="800">
-            <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-4 leading-tight text-glow">
+            <!-- hero-rise / hero-line: phone-only entrance, staggered by --d (css/src.css) -->
+            <h1 class="hero-rise text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-4 leading-tight text-glow">
                 GREAZE <span
                     class="text-transparent bg-clip-text bg-gradient-to-r from-gold-100 via-gold-200 to-gold-300">MIKE</span>
             </h1>
-            <p class="text-gold-200 font-serif italic text-lg sm:text-xl mb-6 tracking-widest uppercase">Full Stack Engineer &middot; Crypto &amp; Fintech</p>
-            <div class="h-1 w-24 bg-gradient-to-r from-gold-300 to-gold-100 mx-auto mb-8"></div>
-            <p class="mt-4 text-base sm:text-xl text-slate-400 mb-8 sm:mb-10 font-light max-w-2xl mx-auto">
+            <p class="hero-rise [--d:120ms] text-gold-200 font-serif italic text-lg sm:text-xl mb-6 tracking-widest uppercase">Full Stack Engineer &middot; Crypto &amp; Fintech</p>
+            <div class="hero-line h-1 w-24 bg-gradient-to-r from-gold-300 to-gold-100 mx-auto mb-8"></div>
+            <p class="hero-rise [--d:360ms] mt-4 text-base sm:text-xl text-slate-400 mb-8 sm:mb-10 font-light max-w-2xl mx-auto">
                 Building production web applications on Solana. From payment systems to trading dashboards to AI agents &mdash; I ship end-to-end.
             </p>
 
             <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
                 <a href="#portfolio"
-                    class="px-8 py-4 bg-gradient-gold text-noir font-bold tracking-widest hover:opacity-90 transition-all shadow-[0_0_20px_rgba(160,128,80,0.4)]">
+                    class="hero-rise [--d:480ms] px-8 py-4 bg-gradient-gold text-noir font-bold tracking-widest hover:opacity-90 transition-all shadow-[0_0_20px_rgba(160,128,80,0.4)]">
                     VIEW PROJECTS
                 </a>
                 <a href="https://github.com/thisisbigmike" target="_blank" rel="noopener"
-                    class="px-8 py-4 border border-gold-200 text-gold-100 hover:bg-gold-200/10 hover:text-white transition-all tracking-widest">
+                    class="hero-rise [--d:560ms] px-8 py-4 border border-gold-200 text-gold-100 hover:bg-gold-200/10 hover:text-white transition-all tracking-widest">
                     GITHUB
                 </a>
                 <a href="#contact"
-                    class="px-8 py-4 border border-gold-200 text-gold-100 hover:text-white hover:border-white transition-all tracking-widest">
+                    class="hero-rise [--d:640ms] px-8 py-4 border border-gold-200 text-gold-100 hover:text-white hover:border-white transition-all tracking-widest">
                     CONTACT
                 </a>
             </div>
@@ -392,12 +393,15 @@
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({
-            duration: 700,
-            once: true,
-            // Phones scroll smoother without them, and some people ask for less motion.
-            disable: () => window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches,
-        });
+        // Phones scroll smoother without them, and some people ask for less motion.
+        // AOS is not started at all there (rather than disabled, which strips the
+        // data-aos attributes) so js/motion.js can give phones a lighter fade.
+        if (!window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) {
+            AOS.init({
+                duration: 700,
+                once: true,
+            });
+        }
 
         // Menu Toggle Logic with Animations
         const btn = document.getElementById('mobile-menu-btn');
@@ -412,11 +416,11 @@
             isMenuOpen = open;
             if (open) {
                 menu.classList.remove('max-h-0', 'opacity-0');
-                menu.classList.add('max-h-[500px]', 'opacity-100');
+                menu.classList.add('max-h-[500px]', 'opacity-100', 'is-open');
                 icon.classList.add('rotate-90');
                 iconPath.setAttribute('d', TIMES);
             } else {
-                menu.classList.remove('max-h-[500px]', 'opacity-100');
+                menu.classList.remove('max-h-[500px]', 'opacity-100', 'is-open');
                 menu.classList.add('max-h-0', 'opacity-0');
                 icon.classList.remove('rotate-90');
                 iconPath.setAttribute('d', BARS);
@@ -425,8 +429,9 @@
 
         btn.addEventListener('click', () => setMenu(!isMenuOpen));
 
-        // Close menu when a link is clicked
-        menu.querySelectorAll('a').forEach(link => {
+        // Close menu when a link is clicked; --i staggers the links as it opens
+        menu.querySelectorAll('a').forEach((link, i) => {
+            link.style.setProperty('--i', i);
             link.addEventListener('click', () => setMenu(false));
         });
 
@@ -493,6 +498,7 @@
     <script src="js/config.js"></script>
     <script src="js/projects.js"></script>
     <script src="js/case-studies.js"></script>
+    <script src="js/motion.js"></script>
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-F068MSM070"></script>

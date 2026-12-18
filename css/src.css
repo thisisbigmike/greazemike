@@ -36,3 +36,57 @@ section[id] {
     transition: none !important;
   }
 }
+
+/* Phones get a little motion of their own, animating only opacity and transform. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  /* Hero: pure CSS, so it plays on first paint without waiting for any script. */
+  .hero-rise {
+    animation: rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d, 0ms) both;
+  }
+
+  .hero-line {
+    animation: draw 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 250ms both;
+  }
+
+  /* Sections fade up as they scroll in. js/motion.js adds .motion to <html>
+     and .aos-animate to each item as it comes into view. */
+  .motion section:not(#home) [data-aos] {
+    transition: opacity 0.6s ease var(--d, 0ms),
+      transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d, 0ms) !important;
+  }
+
+  .motion section:not(#home) [data-aos]:not(.aos-animate) {
+    opacity: 0 !important;
+    transform: translate3d(0, 24px, 0) !important;
+  }
+
+  .motion section:not(#home) [data-aos^="zoom"]:not(.aos-animate) {
+    transform: scale(0.94) !important;
+  }
+
+  /* Menu links slide in one after another when the menu opens. */
+  #mobile-menu a {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.15s, background-color 0.15s;
+  }
+
+  #mobile-menu.is-open a {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 45ms + 80ms);
+  }
+}
