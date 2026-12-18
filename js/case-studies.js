@@ -6,7 +6,7 @@ const CASE_STUDIES_DATA = [
     {
         title: "OneRaise",
         description: "A professional cross-border crypto crowdfunding platform enabling USDT donations across TRC20, ERC20, and BEP20 networks. The application integrates real-time campaign stats and automated deposit verification.",
-        image_url: "images/image.png",
+        image_url: "images/image.webp",
         role: "Full-Stack Engineer",
         tech_stack: "Next.js, TypeScript, Node.js, Busha API, MoonPay, Express",
         features: "Multi-network USDT donation support (TRC20, ERC20, BEP20)\nReal-time payment tracking & webhook verification via Busha API\nSeamless fiat-to-crypto integration via MoonPay on-ramp\nDynamic responsive campaign pages and donor leaderboards",
@@ -16,7 +16,7 @@ const CASE_STUDIES_DATA = [
     {
         title: "Deriverse Dashboard",
         description: "A professional on-chain trading analytics platform built for DeFi traders on the Solana ecosystem. The dashboard provides real-time portfolio tracking, P&L analysis, drawdown metrics, and historical trade logs.",
-        image_url: "images/deriverse.png",
+        image_url: "images/deriverse.webp",
         role: "Full-Stack Engineer",
         tech_stack: "Next.js 16, TypeScript, Prisma, PostgreSQL, NextAuth v5, Solana Web3.js, Gemini API",
         features: "Real-time portfolio P&L tracking with live cryptocurrency price feeds\nWallet-based authentication with Solana Wallet Adapter\nAI-powered trading assistant integrated with Google Gemini API\nDrawdown heatmaps and automated Sharpe ratio performance calculation",
@@ -56,7 +56,7 @@ function imageBlock(cs, imageLeft) {
     return `
         <div class="relative group${order}">
             <div class="absolute ${cornerPos} w-full h-full border border-gold-300/40 z-0 hidden sm:block"></div>
-            <img src="${csEscape(img)}"
+            <img src="${csEscape(img)}" loading="lazy" decoding="async"
                 onerror="this.onerror=null;this.src='${placeholder}'"
                 alt="${csEscape(cs.title)}"
                 class="relative z-10 w-full object-cover shadow-2xl sepia-[.15] brightness-95 contrast-110 border border-gold-300/20">

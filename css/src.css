@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The vintage grain: a small pre-rendered tile, cheaper to paint than an SVG noise filter. */
+.bg-vintage {
+  background-color: #0F0C08;
+  background-image: url('../images/grain.png');
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(160, 128, 80, 0.3);
+}
+
+::selection {
+  background: #A08050;
+  color: #000;
+}
+
+/* Visible before any script runs, in the gold of the rest of the menu. */
+#mobile-menu-btn {
+  color: #A08050;
+}
+
+/* Menu links land below the fixed header, not under it. */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Scroll animations are off on phones and for reduced motion (see AOS.init),
+   including on cards added after the page loads, so show everything as is. */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

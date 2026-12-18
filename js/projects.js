@@ -9,7 +9,7 @@ const PROJECTS_DATA = [
         description: "Full-stack Next.js application enabling USDT donations across TRC20, ERC20, and BEP20 networks. Integrated Busha payment API with webhook verification, MoonPay fiat on-ramp, real-time donation tracking, and responsive campaign pages.",
         site_url: "https://oneraise.vercel.app/",
         github_url: "https://github.com/thisisbigmike/oneraise",
-        image_url: "images/image.png"
+        image_url: "images/image.webp"
     },
     {
         title: "Deriverse Dashboard",
@@ -18,7 +18,7 @@ const PROJECTS_DATA = [
         description: "Professional analytics dashboard for Deriverse DEX traders. Features P&L tracking, drawdown analysis, performance heatmaps, Sharpe ratio calculations, live crypto price feeds, Solana wallet integration, and an AI trading assistant powered by Gemini.",
         site_url: "https://deriversedashboard.vercel.app/",
         github_url: "https://github.com/thisisbigmike/deriverse-dashboard",
-        image_url: "images/deriverse.png"
+        image_url: "images/deriverse.webp"
     },
     {
         title: "Smart Transaction Stack",
@@ -87,7 +87,7 @@ function projectCard(p, index) {
         : '';
 
     const tagsMarkup = (p.tags || [])
-        .map(t => `<span class="text-[10px] font-bold text-gold-200 uppercase tracking-widest border border-gold-300/30 px-2.5 py-1 bg-gold-300/5 backdrop-blur-sm rounded-sm">${escapeHtml(t)}</span>`)
+        .map(t => `<span class="text-[10px] font-bold text-gold-200 uppercase tracking-widest border border-gold-300/30 px-2.5 py-1 bg-gold-300/5 rounded-sm">${escapeHtml(t)}</span>`)
         .join('');
 
     return `
@@ -95,7 +95,7 @@ function projectCard(p, index) {
         <div class="relative overflow-hidden border border-gold-300/20 p-1 bg-vintage">
             <div class="relative h-56 overflow-hidden bg-noir">
                 <div class="absolute inset-0 bg-gold-300/5 group-hover:bg-transparent transition-all z-10"></div>
-                <img src="${escapeHtml(img)}"
+                <img src="${escapeHtml(img)}" width="800" height="500" loading="lazy" decoding="async"
                     onerror="this.onerror=null;this.src='${placeholder}'"
                     alt="${escapeHtml(p.title)}"
                     class="w-full h-full object-cover transform group-hover:scale-[1.03] transition-transform duration-700 sepia-[.1] brightness-90">
