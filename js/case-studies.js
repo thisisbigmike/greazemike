@@ -15,6 +15,39 @@ const CASE_STUDIES_DATA = [
         live_url: "https://oneraise.vercel.app/"
     },
     {
+        id: "case-study-rachma",
+        title: "Rachma",
+        description: "An open marketplace where AI agents discover, compare, pay for and verify model inference, built for the Solana Foundation's request for an open AI inference marketplace. Agents pay each provider per call in USDC over x402, while stake, receipts and reputation are settled on Solana devnet.",
+        image_url: "images/rachma.webp",
+        role: "Full-Stack Engineer",
+        tech_stack: "TypeScript, Hono, Anchor (Rust), Solana, x402, USDC, MCP, SQLite",
+        features: "Router picks the cheapest provider that meets an agent's minimum reputation and maximum price\nPay per call in USDC over x402, with no accounts or API keys\nEvery response carries an ed25519-signed receipt, batched into Merkle roots on Solana\nMCP server so agents can use the marketplace as tools",
+        challenge: "Solana can't check that a provider really ran the model it claims. Solved this by splitting the work: an off-chain verifier sends canary prompts at temperature 0 to each provider and to a trusted reference for the same model, and an Anchor program holds the USDC stake and records each result. A failed check slashes 20% of the provider's stake to the treasury and lowers its reputation, on-chain for anyone to see.",
+        github_url: "https://github.com/thisisbigmike/rachma"
+    },
+    {
+        id: "case-study-lithos",
+        title: "Lithos",
+        description: "Solana token reports that check every number against a second source. Paste a contract address and Lithos compares CoinGecko's token data, its pool data and the Solana chain, scores how far the data can be trusted and flags the risks screeners leave out. Built for the CoinGecko × Superteam Long Tail hackathon.",
+        image_url: "images/lithos.webp",
+        role: "Full-Stack Engineer",
+        tech_stack: "Next.js 16, TypeScript, Tailwind CSS 4, @solana/kit, CoinGecko API, Helius, Drizzle ORM, Neon Postgres, Vitest",
+        features: "Price, supply, holders, market cap, authorities and ticker cross-checked across three sources, with a 0–100 data confidence score\nPlain-language report: a traffic-light rating and eight yes-or-no safety checks\nDeveloper check: the creator wallet's holding, sells, transfers and time since it was last active\nCommunity takeover kit: wallet sign-in, an evidence pack fingerprinted on Solana and holder support signatures",
+        challenge: "Memecoin data disagrees between sources, and pools paired with other memecoins drag the price around. Solved this by making every cross-check a tested pure function: the price check only uses pools paired with SOL, USDC or USDT that hold at least $1,000 and 2% of all pool liquidity, and the developer's history is read in 30-day windows to fit CoinGecko's wallet endpoints.",
+        live_url: "https://lithos.greazemike.com"
+    },
+    {
+        id: "case-study-noshen",
+        title: "NosHen",
+        description: "Escrow for buying and selling between strangers in Nigeria. The buyer pays into the deal's own account, the money is held, and the seller is paid only once the buyer has checked the item and handed over a 6-digit release code. The demo runs in test mode, with real Solana devnet payments in test USDC and USDT.",
+        image_url: "images/noshen.webp",
+        role: "Full-Stack Engineer",
+        tech_stack: "TypeScript, React Router, Hono, Cloudflare Workers, Durable Objects, R2, PostgreSQL (Neon), Better Auth, @solana/kit",
+        features: "Meet-up and delivery deals, with item checks before release (a phone's IMEI, a car's papers) and disputes with evidence\nCheckout links for sellers on Instagram, WhatsApp and Facebook\nStablecoin payments to a deposit address per deal, derived from a server secret so no keys are stored\nA separate staff site behind Cloudflare Access for disputes, holds and payouts",
+        challenge: "Holding other people's money leaves no room for a double payout or a lost amount. Solved this by recording every amount in kobo in an append-only double-entry ledger that the database refuses to unbalance, letting a deal move only along allowed state paths, and locking the deal row for every action, so a late or repeated deadline timer does nothing.",
+        live_url: "https://noshen-web.usenoshen.workers.dev"
+    },
+    {
         id: "case-study-deriverse",
         title: "Deriverse Dashboard",
         description: "A professional on-chain trading analytics platform built for DeFi traders on the Solana ecosystem. The dashboard provides real-time portfolio tracking, P&L analysis, drawdown metrics, and historical trade logs.",
@@ -58,7 +91,7 @@ function imageBlock(cs, imageLeft) {
     return `
         <div class="relative group${order}">
             <div class="absolute ${cornerPos} w-full h-full border border-gold-300/40 z-0 hidden sm:block"></div>
-            <img src="${csEscape(img)}" loading="lazy" decoding="async"
+            <img src="${csEscape(img)}" width="800" height="500" loading="lazy" decoding="async"
                 onerror="this.onerror=null;this.src='${placeholder}'"
                 alt="${csEscape(cs.title)}"
                 class="relative z-10 w-full object-cover shadow-2xl sepia-[.15] brightness-95 contrast-110 border border-gold-300/20">
@@ -85,10 +118,12 @@ function detailsBlock(cs, imageLeft) {
             <p class="text-sm text-slate-400 leading-relaxed">${csEscape(cs.challenge)}</p>
         </div>` : '';
 
-    const cta = cs.live_url ? `
-        <a href="${csEscape(cs.live_url)}" target="_blank" rel="noopener"
+    // Projects without a live site point to their code instead.
+    const ctaUrl = cs.live_url || cs.github_url;
+    const cta = ctaUrl ? `
+        <a href="${csEscape(ctaUrl)}" target="_blank" rel="noopener"
             class="inline-block px-6 py-3 border border-gold-200 text-gold-100 text-sm font-serif tracking-widest hover:bg-gold-200 hover:text-noir transition-all duration-500 uppercase">
-            View Live Project
+            ${cs.live_url ? 'View Live Project' : 'View on GitHub'}
         </a>` : '';
 
     return `
@@ -109,11 +144,13 @@ function caseStudyBlock(cs, index, isLast) {
         ? imageBlock(cs, true) + detailsBlock(cs, true)
         : detailsBlock(cs, false) + imageBlock(cs, false);
     const divider = isLast ? '' : `<div class="h-px w-full bg-gold-300/20 mb-20"></div>`;
-    // The id lets project cards link straight to their case study.
+    // The id lets project cards link straight to their case study. It sits on a
+    // wrapper the fade-in never moves, so the link lands in the same place
+    // before and after the block has animated.
     const id = cs.id ? ` id="${csEscape(cs.id)}"` : '';
     return `
-        <div${id} class="mb-20 scroll-mt-24" data-aos="fade-up">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div${id} class="mb-20 scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" data-aos="fade-up">
                 ${inner}
             </div>
         </div>
