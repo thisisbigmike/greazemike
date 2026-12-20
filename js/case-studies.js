@@ -6,7 +6,7 @@ const CASE_STUDIES_DATA = [
     {
         title: "OneRaise",
         description: "A professional cross-border crypto crowdfunding platform enabling USDT donations across TRC20, ERC20, and BEP20 networks. The application integrates real-time campaign stats and automated deposit verification.",
-        image_url: "images/image.webp",
+        image_url: "images/oneraise.webp",
         role: "Full-Stack Engineer",
         tech_stack: "Next.js, TypeScript, Node.js, Busha API, MoonPay, Express",
         features: "Multi-network USDT donation support (TRC20, ERC20, BEP20)\nReal-time payment tracking & webhook verification via Busha API\nSeamless fiat-to-crypto integration via MoonPay on-ramp\nDynamic responsive campaign pages and donor leaderboards",

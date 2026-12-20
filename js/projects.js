@@ -9,7 +9,7 @@ const PROJECTS_DATA = [
         description: "Full-stack Next.js application enabling USDT donations across TRC20, ERC20, and BEP20 networks. Integrated Busha payment API with webhook verification, MoonPay fiat on-ramp, real-time donation tracking, and responsive campaign pages.",
         site_url: "https://oneraise.vercel.app/",
         github_url: "https://github.com/thisisbigmike/oneraise",
-        image_url: "images/image.webp"
+        image_url: "images/oneraise.webp"
     },
     {
         title: "Rachma",
