@@ -4,6 +4,7 @@
 
 const CASE_STUDIES_DATA = [
     {
+        id: "case-study-oneraise",
         title: "OneRaise",
         description: "A professional cross-border crypto crowdfunding platform enabling USDT donations across TRC20, ERC20, and BEP20 networks. The application integrates real-time campaign stats and automated deposit verification.",
         image_url: "images/oneraise.webp",
@@ -14,6 +15,7 @@ const CASE_STUDIES_DATA = [
         live_url: "https://oneraise.vercel.app/"
     },
     {
+        id: "case-study-deriverse",
         title: "Deriverse Dashboard",
         description: "A professional on-chain trading analytics platform built for DeFi traders on the Solana ecosystem. The dashboard provides real-time portfolio tracking, P&L analysis, drawdown metrics, and historical trade logs.",
         image_url: "images/deriverse.webp",
@@ -107,8 +109,10 @@ function caseStudyBlock(cs, index, isLast) {
         ? imageBlock(cs, true) + detailsBlock(cs, true)
         : detailsBlock(cs, false) + imageBlock(cs, false);
     const divider = isLast ? '' : `<div class="h-px w-full bg-gold-300/20 mb-20"></div>`;
+    // The id lets project cards link straight to their case study.
+    const id = cs.id ? ` id="${csEscape(cs.id)}"` : '';
     return `
-        <div class="mb-20" data-aos="fade-up">
+        <div${id} class="mb-20 scroll-mt-24" data-aos="fade-up">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                 ${inner}
             </div>

@@ -277,9 +277,33 @@
             <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mb-8 sm:mb-12 text-center"
                 data-aos="fade-up">SELECTED <span class="text-gold-100">WORKS</span></h2>
 
-            <!-- Cards rendered from Supabase by js/projects.js -->
-            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+            <!-- Cards rendered by js/projects.js: the featured few large, then the
+                 rest in a grid that can be filtered by category -->
+            <div id="portfolio-featured" class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                 <p class="text-slate-500 col-span-full text-center">Loading projects&hellip;</p>
+            </div>
+
+            <div id="more-projects" class="mt-16 sm:mt-24 scroll-mt-24">
+                <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-8" data-aos="fade-up">
+                    <div>
+                        <span class="text-gold-200 font-serif italic text-lg">Everything else I've shipped</span>
+                        <h3 class="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">MORE <span
+                                class="text-gold-100">PROJECTS</span></h3>
+                    </div>
+                    <!-- Scrolls sideways on phones rather than wrapping onto several rows -->
+                    <div id="project-filters" role="group" aria-label="Filter projects by category"
+                        class="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    </div>
+                </div>
+
+                <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                <p id="projects-status" class="sr-only" aria-live="polite"></p>
+
+                <div class="mt-10 text-center">
+                    <button id="projects-toggle" type="button" aria-controls="portfolio-grid"
+                        class="hidden px-8 py-3 border border-gold-200 text-gold-100 text-sm font-serif tracking-widest hover:bg-gold-200 hover:text-noir transition-all duration-500 uppercase">Show
+                        all projects</button>
+                </div>
             </div>
         </div>
     </section>
