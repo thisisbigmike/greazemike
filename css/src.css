@@ -22,6 +22,54 @@
   color: #A08050;
 }
 
+/* Menu icon: three bars that fold into an X while the menu is open, on the
+   menu button and on the close button inside the panel. */
+.menu-bars {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 16px;
+}
+
+.menu-bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: currentColor;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.menu-bars span:nth-child(2) {
+  top: 7px;
+}
+
+.menu-bars span:nth-child(3) {
+  top: 14px;
+}
+
+#mobile-menu-btn[aria-expanded="true"] .menu-bars span:nth-child(1),
+#mobile-menu.is-open .menu-bars span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+#mobile-menu-btn[aria-expanded="true"] .menu-bars span:nth-child(2),
+#mobile-menu.is-open .menu-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+#mobile-menu-btn[aria-expanded="true"] .menu-bars span:nth-child(3),
+#mobile-menu.is-open .menu-bars span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-bars span {
+    transition: none;
+  }
+}
+
 /* Menu links land below the fixed header, not under it. */
 section[id] {
   scroll-margin-top: 80px;
@@ -87,6 +135,6 @@ section[id] {
   #mobile-menu.is-open a {
     opacity: 1;
     transform: none;
-    transition-delay: calc(var(--i, 0) * 45ms + 80ms);
+    transition-delay: calc(var(--i, 0) * 40ms + 80ms);
   }
 }

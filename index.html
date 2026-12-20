@@ -63,42 +63,48 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" aria-label="Toggle menu"
-                        class="text-gold-100 hover:text-white focus:outline-none z-50 relative">
-                        <!-- Inline SVG (no icon-font dependency); path morphs bars <-> X via JS -->
-                        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg"
-                            class="w-7 h-7 transition-transform duration-300 ease-in-out"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round"
-                                d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="p-2 -mr-2 text-gold-100 hover:text-white focus:outline-none">
+                        <!-- Three bars that fold into an X while the menu is open (css/src.css) -->
+                        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Mobile Menu Container (Animated): slides in from the right, over the page -->
-        <div id="mobile-menu"
-            class="md:hidden absolute top-full inset-x-0 bg-panel border-b border-gold-300 transition-all duration-500 ease-in-out motion-reduce:transition-none translate-x-full opacity-0 invisible shadow-2xl">
-            <div class="px-4 pt-4 pb-6 space-y-2 text-center flex flex-col items-center">
-                <a href="#home"
-                    class="block w-full py-3 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors border-b border-gold-300/10">Home</a>
-                <a href="#about"
-                    class="block w-full py-3 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors border-b border-gold-300/10">About</a>
-                <a href="#skills"
-                    class="block w-full py-3 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors border-b border-gold-300/10">Skills</a>
-                <a href="#portfolio"
-                    class="block w-full py-3 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors border-b border-gold-300/10">Portfolio</a>
-                <a href="#case-studies"
-                    class="block w-full py-3 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors border-b border-gold-300/10">Case
-                    Studies</a>
-                <a href="https://blog.greazemike.com"
-                    class="block w-full py-3 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors border-b border-gold-300/10">Blog</a>
-                <a href="#contact"
-                    class="mt-4 inline-block px-8 py-3 border border-gold-200 text-gold-100 text-sm font-serif tracking-widest hover:bg-gold-200 hover:text-noir transition-all">Contact
-                    Me</a>
-            </div>
+        <!-- Mobile Menu: a panel that slides in from the right over a dimmed page.
+             It stays in the page so it can animate out; `inert` hides it while closed,
+             parked 48px past the edge so its shadow doesn't show either. -->
+        <div id="menu-backdrop" aria-hidden="true"
+            class="md:hidden fixed inset-0 z-[60] bg-black/50 transition-opacity duration-300 motion-reduce:transition-none opacity-0 pointer-events-none">
         </div>
+        <nav id="mobile-menu" aria-label="Menu" inert
+            class="md:hidden fixed top-0 right-0 bottom-0 z-[60] flex flex-col w-[min(320px,85vw)] bg-panel border-l border-gold-300/30 px-3 pb-6 shadow-[-8px_0_32px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-out motion-reduce:transition-none translate-x-[calc(100%+48px)]">
+            <div class="h-20 mb-2 flex items-center justify-between pl-4">
+                <span class="text-xs uppercase tracking-widest text-gold-200">Menu</span>
+                <button id="menu-close-btn" type="button" aria-label="Close menu"
+                    class="p-2 -mr-1 text-gold-100 hover:text-white focus:outline-none">
+                    <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+            </div>
+            <a href="#home"
+                class="flex items-center h-12 px-4 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors">Home</a>
+            <a href="#about"
+                class="flex items-center h-12 px-4 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors">About</a>
+            <a href="#skills"
+                class="flex items-center h-12 px-4 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors">Skills</a>
+            <a href="#portfolio"
+                class="flex items-center h-12 px-4 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors">Portfolio</a>
+            <a href="#case-studies"
+                class="flex items-center h-12 px-4 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors">Case Studies</a>
+            <a href="https://blog.greazemike.com"
+                class="flex items-center h-12 px-4 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors">Blog</a>
+            <div class="mt-auto pt-4">
+                <a href="#contact"
+                    class="flex items-center justify-center h-12 bg-gradient-gold text-noir text-sm font-bold tracking-widest hover:opacity-90 transition-all">CONTACT ME</a>
+            </div>
+        </nav>
     </header>
 
     <!-- Hero Section -->
@@ -403,31 +409,41 @@
             });
         }
 
-        // Menu Toggle Logic with Animations
+        // Menu: a panel that slides in from the right over a dimmed page
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
-        const icon = document.getElementById('menu-icon');
-        const iconPath = document.getElementById('menu-icon-path');
-        const BARS = 'M4 6h16M4 12h16M4 18h16';
-        const TIMES = 'M6 18L18 6M6 6l12 12';
+        const backdrop = document.getElementById('menu-backdrop');
         let isMenuOpen = false;
 
         function setMenu(open) {
             isMenuOpen = open;
-            if (open) {
-                menu.classList.remove('translate-x-full', 'opacity-0', 'invisible');
-                menu.classList.add('translate-x-0', 'opacity-100', 'visible', 'is-open');
-                icon.classList.add('rotate-90');
-                iconPath.setAttribute('d', TIMES);
-            } else {
-                menu.classList.remove('translate-x-0', 'opacity-100', 'visible', 'is-open');
-                menu.classList.add('translate-x-full', 'opacity-0', 'invisible');
-                icon.classList.remove('rotate-90');
-                iconPath.setAttribute('d', BARS);
-            }
+            menu.classList.toggle('translate-x-[calc(100%+48px)]', !open);
+            menu.classList.toggle('translate-x-0', open);
+            menu.classList.toggle('is-open', open);
+            menu.inert = !open;
+            backdrop.classList.toggle('opacity-0', !open);
+            backdrop.classList.toggle('pointer-events-none', !open);
+            backdrop.classList.toggle('opacity-100', open);
+            btn.setAttribute('aria-expanded', open);
+
+            // While it's open the page behind can't scroll and focus moves into the
+            // panel; closing hands focus back to the menu button.
+            document.body.style.overflow = open ? 'hidden' : '';
+            if (open) menu.querySelector('a').focus({ preventScroll: true });
+            else btn.focus({ preventScroll: true });
         }
 
         btn.addEventListener('click', () => setMenu(!isMenuOpen));
+        document.getElementById('menu-close-btn').addEventListener('click', () => setMenu(false));
+        backdrop.addEventListener('click', () => setMenu(false));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMenuOpen) setMenu(false);
+        });
+
+        // The menu is phone-only, so close it if the window grows past phone width.
+        window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+            if (e.matches && isMenuOpen) setMenu(false);
+        });
 
         // Close menu when a link is clicked; --i staggers the links as it opens
         menu.querySelectorAll('a').forEach((link, i) => {

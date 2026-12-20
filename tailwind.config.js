@@ -3,7 +3,7 @@
 export default {
   content: ['./index.html', './admin.html', './js/**/*.js'],
   // Classes the menu and contact-form scripts add at runtime.
-  safelist: ['translate-x-full', 'translate-x-0', 'invisible', 'visible', 'opacity-0', 'opacity-100', 'rotate-90', 'hidden', 'bg-green-900/20', 'text-green-400', 'border-green-700/30', 'bg-red-900/20', 'text-red-400', 'border-red-700/30'],
+  safelist: ['translate-x-[calc(100%+48px)]', 'translate-x-0', 'opacity-0', 'opacity-100', 'pointer-events-none', 'hidden', 'bg-green-900/20', 'text-green-400', 'border-green-700/30', 'bg-red-900/20', 'text-red-400', 'border-red-700/30'],
   theme: {
     fontFamily: {
       sans: ['Manrope', 'sans-serif'],
