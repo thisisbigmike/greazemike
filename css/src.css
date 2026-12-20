@@ -77,10 +77,10 @@ section[id] {
     transform: scale(0.94) !important;
   }
 
-  /* Menu links slide in one after another when the menu opens. */
+  /* Menu links slide in one after another, from the right like the menu. */
   #mobile-menu a {
     opacity: 0;
-    transform: translate3d(0, -8px, 0);
+    transform: translate3d(24px, 0, 0);
     transition: opacity 0.3s ease, transform 0.3s ease, color 0.15s, background-color 0.15s;
   }
 

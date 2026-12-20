@@ -77,9 +77,9 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Container (Animated) -->
+        <!-- Mobile Menu Container (Animated): slides in from the right, over the page -->
         <div id="mobile-menu"
-            class="md:hidden bg-panel border-b border-gold-300 overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0 shadow-2xl">
+            class="md:hidden absolute top-full inset-x-0 bg-panel border-b border-gold-300 transition-all duration-500 ease-in-out motion-reduce:transition-none translate-x-full opacity-0 invisible shadow-2xl">
             <div class="px-4 pt-4 pb-6 space-y-2 text-center flex flex-col items-center">
                 <a href="#home"
                     class="block w-full py-3 text-gold-100 font-serif text-lg hover:bg-gold-300/10 hover:text-white transition-colors border-b border-gold-300/10">Home</a>
@@ -415,13 +415,13 @@
         function setMenu(open) {
             isMenuOpen = open;
             if (open) {
-                menu.classList.remove('max-h-0', 'opacity-0');
-                menu.classList.add('max-h-[500px]', 'opacity-100', 'is-open');
+                menu.classList.remove('translate-x-full', 'opacity-0', 'invisible');
+                menu.classList.add('translate-x-0', 'opacity-100', 'visible', 'is-open');
                 icon.classList.add('rotate-90');
                 iconPath.setAttribute('d', TIMES);
             } else {
-                menu.classList.remove('max-h-[500px]', 'opacity-100', 'is-open');
-                menu.classList.add('max-h-0', 'opacity-0');
+                menu.classList.remove('translate-x-0', 'opacity-100', 'visible', 'is-open');
+                menu.classList.add('translate-x-full', 'opacity-0', 'invisible');
                 icon.classList.remove('rotate-90');
                 iconPath.setAttribute('d', BARS);
             }
